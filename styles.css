@@ -18,13 +18,13 @@ body {
   font-weight: bold;
   text-decoration: none;
   padding: 8px 12px;
+  border-radius: 10px; 
   transition: 0.3s ease; 
 }
 
 .logo a:hover {
   background: #575757;
   transform: scale(1.1);
-  border-radius: 10px; 
 }
 
 .nav-links {
@@ -93,9 +93,11 @@ body {
   text-decoration: none;
   font-size: 18px;
   font-weight: bold;
+  text-align: center;
   border-radius: 8px;
   transition: 0.3s;
 }
+
 
 .square:hover {
       background: rgb(91, 89, 89);
