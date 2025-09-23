@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card-wrapper">
+        <div class="card-container">
+            <input type="checkbox" id="flipToggle" class="flip-checkbox" hidden/>
+
+            <div class="card-flipper">
+                <div class="credit-card front">
+                    <div class="card-header">
+                        <div class="chip"></div>
+                        <div class="visa-logo">VISA</div>
+                    </div>
+                    <div class="card-number">4242 4242 4242 4242</div>
+                    <div class="card-footer">
+                        <div>
+                            <div class="label">Card Holder</div>
+                            <div class="value">JOHN DOE</div>
+                        </div>
+                        <div>
+                            <div class="label">Expires</div>
+                            <div class="value">12/25</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="credit-card back">
+                    <div class="magnetic-strip"></div>
+                    <div class="cvv-box">
+                      <div class="cvv-line"></div>
+                      <span class="cvv-value">123</span>
+                    </div>
+                    <div class="cw-field">
+                        <span class="cw-label">CW: 123</span>
+                    </div>
+                    <p class="card-info-text">
+                        This card is the property of Example Bank. Any unauthorized use
+                        is prohibited. Please report lost or stolen cards immediately to
+                        the bank.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <label for="flipToggle" class="flip-button">Flip Card</label>
+    </div>
+</body>
+</html>

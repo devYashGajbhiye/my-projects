@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+    .menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: #333;
+      display: flex;
+    }
+
+    .menu li {
+      position: relative;
+    }
+
+    .menu > li {
+      padding: 15px 20px;
+    }
+
+    .menu > li > a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .menu > li > a:hover {
+      background: #444;
+      /* padding: 15px 20px; */
+      border-radius: 4px;
+    }
+
+
+    .dropdown-content {
+      display: none; 
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #444;
+      min-width: 180px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .dropdown-content li a {
+      display: block;
+      padding: 12px 16px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown-content li a:hover {
+      background: #555;
+    }
+
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+      .shape-container {
+        display: flex;
+        flex-wrap: wrap;      
+        gap: 20px;             
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .triangle{
+       width: 0;
+       height: 0;
+       margin-right: 40px;
+       border-top: 50px solid transparent;
+       border-left: 50px solid transparent;
+       border-bottom: 50px solid transparent;
+       border-right: 80px solid blueviolet;
+      }
+      .egg{
+        width: 45px;
+        height: 75px;
+        margin-right: 40px;
+       /* border-top-left-radius: 75%;
+       border-top-right-radius: 75%;
+       border-bottom-left-radius: 65%;
+       border-bottom-right-radius: 65%; */
+       border-radius: 50%;
+       border:2px solid black;
+      }
+
+      .hexagon{
+        width: 100px;
+        height: 100px;
+        margin-right: 40px;
+        /* outline: 10px solid #000000; */
+        background-color: blanchedalmond;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      }
+
+      .octagon{
+        width: 100px;
+        height: 100px;
+        margin-right: 40px;
+        background-color: antiquewhite;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%,0% 70%, 0% 30%);
+      }
+
+    .tri{
+        width: 100px;
+        height: 100px;
+        margin-right: 40px;
+        background-color: antiquewhite;
+        clip-path: polygon( 50% 0%, 100% 100%, 0% 100%);
+    }
+    
+    .star{
+        width: 100px;
+        height: 100px;
+        margin-right: 40px;
+        background-color: grey;
+        clip-path: polygon( 50% 0%, 61% 35%, 100% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 0% 35%, 39% 35%);
+    }
+
+    .diamond{
+        width: 100px;
+        height: 100px;
+        margin-right: 40px;
+        background-color: #4CAF50;
+        transform: rotateY(180deg);
+        clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 50% 100%, 0% 30%);
+        animation: spin 5s linear infinite;
+        transform-style: preserve-3d; 
+     }
+
+    @keyframes spin{
+         from {
+            transform: rotateY(0deg);
+        }
+        to {
+            transform: rotateY(360deg);
+        }
+    }
+
+    .heart{
+      width: 100px;
+      height: 100px;
+      margin-right: 40px;
+      margin-top: 40px;
+      position: relative;
+      background-color: red;
+      transform: rotate(-45deg);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -50px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 50px;
+    }
+    
+
+    .loader{
+      width: 80px;
+      height: 80px;
+      border: 8px solid transparent;
+      border-top: 8px solid #000000;
+      border-radius: 50%;
+      animation: spins 1.5s linear infinite;
+    }
+      
+    @keyframes spins {
+    0% {
+        transform: rotate(0deg);
+    } 
+    
+    25%{
+      transform: rotate(90deg);
+    }
+
+    50%{
+      transform: rotate(180deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      background-color: #ccc;
+      border-radius: 24px;
+      width: 100%;
+      height: 100%;
+      transition: background-color 0.3s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 2px;
+      background-color: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+
+    .toggle-switch input:checked+.slider {
+      background-color: #4caf50;
+    }
+
+    .toggle-switch input:checked+.slider::before {
+      transform: translateX(26px);
+    }
+
+
+    </style>
+</head>
+<body>
+    <nav>
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Services ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">App Development</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+          </ul>
+        </li>
+       <li><a href="#">About</a></li>
+       <li><a href="#">Contact</a></li>
+     </ul>
+    </nav>
+
+    <div class="shape-container">
+    <div class="triangle"></div>
+    <div class="egg"></div>
+    <div class="hexagon"></div>
+    <div class="octagon"></div>
+    <div class="tri"></div>
+    <div class="star"></div>
+    <div class="diamond"></div>
+    <div class="heart"></div>
+    <div class="loader"></div>
+
+    <h2>Basic Toggle Switch</h2>
+    <label class="toggle-switch">
+      <input type="checkbox" />
+      <span class="slider"></span>
+    </label>
+    </div>
+</body>
+</html>
