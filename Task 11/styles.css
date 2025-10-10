@@ -2,6 +2,7 @@
     margin: 0;
     font-family: 'Raleway', sans-serif;
     color: #1a1a1a;
+    overflow-x: hidden;
 }
 html{
     scroll-behavior: smooth;
